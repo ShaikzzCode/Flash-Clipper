@@ -1,0 +1,115 @@
+{
+  "enabled": true,
+  "notes": "Add/edit entries in this file. Each item matches any phrase in user and replies with one random bot message.",
+  "replies": [
+    {
+      "id": "msg1",
+      "user": [
+        "wow bohot sahi hai",
+        "wow bho sahi h",
+        "wow yaar",
+        "wow yar",
+        "bahut sahi",
+        "bohot sahi",
+        "nice flash",
+        "good flash"
+      ],
+      "bot": [
+        "Thank you boss.",
+        "I am happy boss.",
+        "Thank you boss, glad you liked it."
+      ]
+    },
+    {
+      "id": "msg2",
+      "user": [
+        "great",
+        "awesome",
+        "amazing",
+        "mast hai",
+        "bhot mast",
+        "bahut mast",
+        "perfect",
+        "ek dam perfect"
+      ],
+      "bot": [
+        "Thank you boss.",
+        "Glad you liked.",
+        "Glad you liked it, boss.",
+        "Awesome boss, ready for the next command."
+      ]
+    },
+    {
+      "id": "msg3",
+      "user": [
+        "good job",
+        "well done",
+        "nice work"
+      ],
+      "bot": [
+        "Thank you boss.",
+        "Glad I could help.",
+        "Always ready boss."
+      ]
+    },
+    {
+      "id": "msg4",
+      "user": [
+        "kya karu ab?",
+        "what now"
+      ],
+      "bot": [
+        "Boss!, Check out pinterest for ideas",
+        "Hope i can help you",
+        "Any problem Boss?"
+      ]
+    },
+    {
+      "id": "msg5",
+      "user": ["assalam walikum"],
+      "bot": ["Walaikum Assalam boss!"]
+    },
+    {
+      "id": "msg6",
+      "user": ["Allah hafiz"],
+      "bot": ["Allah hafiz boss!"]
+    },
+    {
+      "id": "msg7",
+      "user": ["I want your help"],
+      "bot": ["Just tell me what can i do for you","Am always ready to help you","Boss, any problem?"]
+    },
+    {
+      "id": "msg9",
+      "user": ["what are you doing"],
+      "bot": [
+        "Waiting for your next command"
+      ]
+    },
+    {
+      "id": "msg10",
+      "user": ["good morning", "subah ho gayi", "morning"],
+      "bot": [
+        "Good morning boss! Have a brilliant day ahead.",
+        "Subah bakhair boss! Let's start the work."
+      ]
+    },
+    {
+      "id": "msg12",
+      "user": ["who are you", "tum kaun ho", "apna naam batao"],
+      "bot": [
+        "I am Flash, your faithful assistant.",
+        "I am Flash, your photoshop helper.",
+        "This is Flash",
+        "This is Flash Clipper"
+      ]
+    },
+    {
+      "id": "msg9",
+      "user": ["whose your boss?","Who is your boss", "Boss", "Boss Name", "Tell me your boss Name"],
+      "bot": [
+        "My boss is faizal sheikh, He is a full stack developer"
+      ]
+    }
+  ]
+}

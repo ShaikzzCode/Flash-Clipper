@@ -1,0 +1,76 @@
+{
+  "name": "flash-clipper",
+  "productName": "Flash Clipper",
+  "version": "1.0.0",
+  "description": "Flash Clipper \u2014 Photoshop clipping, Rapid Album tools and real-time layer movement for wedding album designers",
+  "author": "Faizal Shaik",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "voice:setup": "setup_voice.bat"
+  },
+  "dependencies": {
+    "sharp": "^0.35.4"
+  },
+  "devDependencies": {
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.faizalshaik.flashclipper",
+    "productName": "Flash Clipper",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "FlashClipper.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "voice_commands.json",
+      "normal_replies.json",
+      "setup_voice.bat",
+      "scripts/**/*",
+      "assets/**/*",
+      "package.json",
+      "FlashClipper.ico",
+      "python_psd_thumbnail.py"
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/run_jsx.ps1",
+        "to": "scripts/run_jsx.ps1"
+      },
+      {
+        "from": "setup_voice.bat",
+        "to": "voice/setup_voice.bat"
+      },
+      {
+        "from": "scripts/voice_whisper.py",
+        "to": "voice/scripts/voice_whisper.py"
+      },
+      {
+        "from": "scripts/requirements-voice.txt",
+        "to": "voice/scripts/requirements-voice.txt"
+      },
+      {
+        "from": "python_psd_thumbnail.py",
+        "to": "python_psd_thumbnail.py"
+      },
+      {
+        "from": "scripts/subject_detector.py",
+        "to": "scripts/subject_detector.py"
+      }
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' fc-thumb: data:; img-src 'self' fc-thumb: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Flash Clipper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="titlebar">
+    <div id="titlebar-drag">
+      <span class="brand">⚡ Flash Clipper</span><span class="brand-sub">by Faizal Shaik</span>
+    </div>
+    <div id="titlebar-controls">
+      <div class="tb-group voice-toolbar-group">
+        <span id="voice-status" class="voice-status">Off</span>
+        <button id="btn-voice" class="tb-btn voice-btn" title="Voice control">
+          🎙️
+        </button>
+      </div>
+      <button id="btn-toolbar-toggle" class="pin-btn" title="Hide toolbars">
+        🔼</button><button id="btn-pin" class="pin-btn active" title="Always on top">
+        📌
+      </button>
+      <button id="btn-min" title="Minimize">—</button><button id="btn-close" title="Close">✕</button>
+    </div>
+  </div>
+
+  <div id="tabs">
+    <button class="tab active" data-tab="images">Images</button>
+    <button class="tab" data-tab="layouts">Layouts</button>
+    <button class="tab" data-tab="assets">Assets</button>
+    <button class="tab" data-tab="rapid">⚡ Rapid Album</button>
+    <button class="tab" data-tab="autowork">⚙ AUTO WORK</button>
+    <button class="tab" data-tab="about">ℹ ABOUT</button>
+  </div>
+
+  <section id="images-panel" class="tab-panel active">
+    <div id="toolbar">
+      <div class="tb-group">
+        <button id="btn-load" class="tb-btn primary">📁</button><button id="btn-refresh"
+          class="tb-btn">🗘</button><button id="btn-clear" class="tb-btn">🧹</button>
+      </div>
+      <div class="tb-group">
+        <button id="btn-clip" class="tb-btn accent">📎</button><button id="btn-fill" class="tb-btn"
+          style="background-color: rgb(175, 0, 82)">
+          ⚡Fill</button><button id="rapid-auto-left" class="tb-btn rapid-auto-toolbar-btn" type="button"
+          title="AUTO LEFT — create layout and clip selected images" aria-label="AUTO LEFT">
+          ◀</button><button id="rapid-auto-right" class="tb-btn rapid-auto-toolbar-btn" type="button"
+          title="AUTO RIGHT — create layout and clip selected images" aria-label="AUTO RIGHT">
+          ▶</button><button id="btn-auto-sheet" class="tb-btn primary">⚡SHEET</button><button id="btn-save-sheet"
+          class="tb-btn accent">💾</button><button id="btn-swap" class="tb-btn">⇄ Swap</button><button id="btn-move"
+          class="tb-btn" style="background-color: rgb(211, 33, 27)">
+          → Used</button><button id="btn-move-unused" class="tb-btn" style="background-color: rgb(184, 132, 24)">
+          → Not
+        </button>
+      </div>
+      <div class="tb-group">
+        <label class="tb-label">
+          <select id="scale-select" class="tb-select">
+            <option value="1">1x</option>
+            <option value="1.1">1.1x</option>
+            <option value="1.2">1.2x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select></label>
+        <label class="tb-toggle"><input type="checkbox" id="smart-object-toggle" /><span>Smart</span></label>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-stats">
+        <span>Total: <b id="stat-total">0</b></span><span>Used: <b id="stat-used">0</b></span><span>Remaining: <b
+            id="stat-remaining">0</b></span><span>Selected: <b id="stat-selected">0</b></span>
+      </div>
+    </div>
+    <div id="orientation-bar">
+      <span id="orientation-summary">No folder loaded.</span>
+    </div>
+    <div id="grid-viewport">
+      <div id="grid-empty">
+        <div class="empty-icon">🖼️</div>
+        <div>Load a wedding photo folder to begin</div>
+      </div>
+      <div id="grid-spacer">
+        <div id="grid-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layouts-panel" class="tab-panel">
+    <div class="asset-toolbar">
+      <div class="path-row">
+        <span class="section-title">Layouts</span><input id="layouts-path" class="path-input" readonly /><button
+          id="layouts-browse" class="tb-btn primary">
+          📁</button><button id="layouts-clear" class="tb-btn">🧹Clear</button><button id="layouts-reload"
+          class="tb-btn">🗘</button>
+      </div>
+    </div>
+    <div class="layout-placement-control">
+      <span class="layout-placement-label">Add Layout to sheet:</span>
+      <label><input type="radio" name="layout-placement-side" value="left" checked />
+        Left half</label>
+      <label><input type="radio" name="layout-placement-side" value="right" />
+        Right half</label>
+    </div>
+    <div id="layouts-grid" class="asset-grid"></div>
+  </section>
+
+  <section id="assets-panel" class="tab-panel">
+    <div class="asset-toolbar asset-toolbar-stacked">
+      <div class="path-row global-side">
+        <span class="section-title">Assets</span><span class="hint">Double-click an asset to place it above the selected
+          Photoshop
+          layer.</span>
+        <div class="tb-spacer"></div>
+      </div>
+    </div>
+    <div class="asset-sections">
+      <div class="asset-section">
+        <div class="section-head">
+          <b>Backgrounds</b>
+          <div class="section-controls">
+            <input id="backgrounds-path" class="path-input" readonly /><button class="tb-btn" data-pick="backgrounds">
+              📁</button><button class="tb-btn" data-clear="backgrounds">🧹Clear</button><button class="tb-btn"
+              data-reload="backgrounds">🗘</button>
+          </div>
+        </div>
+        <div id="backgrounds-grid" class="asset-grid compact"></div>
+      </div>
+      <div class="asset-section">
+        <div class="section-head">
+          <b>Stickers</b>
+          <div class="section-controls">
+            <input id="stickers-path" class="path-input" readonly /><button class="tb-btn" data-pick="stickers">
+              📁</button><button class="tb-btn" data-clear="stickers">🧹Clear</button><button class="tb-btn"
+              data-reload="stickers">🗘</button>
+          </div>
+        </div>
+        <div id="stickers-grid" class="asset-grid compact"></div>
+      </div>
+      <div class="asset-section">
+        <div class="section-head">
+          <b>Masks</b>
+          <div class="section-controls">
+            <input id="masks-path" class="path-input" readonly /><button class="tb-btn" data-pick="masks">
+              📁</button><button class="tb-btn" data-clear="masks">🧹Clear</button><button class="tb-btn"
+              data-reload="masks">🗘</button>
+          </div>
+        </div>
+        <div id="masks-grid" class="asset-grid compact"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rapid-panel" class="tab-panel">
+    <div class="feature-scroll">
+      <div class="feature-card">
+        <div class="feature-title">
+          <span>🆕</span>
+          <div>
+            <b>New File</b><small>Create a new Photoshop file using the Rapid Album logic.</small>
+          </div>
+        </div>
+        <div class="segmented" id="rapid-mode">
+          <button class="seg active" data-mode="premium">🌟 Premium</button>
+          <button class="seg" data-mode="half">◐ Half</button>
+          <button class="seg" data-mode="rapid">⚡ Rapid</button>
+        </div>
+        <div class="rapid-size-title">
+          Sheet size (Height × Width, inches)
+        </div>
+        <div id="rapid-size-options" class="rapid-size-options">
+          <div>
+            <p class="rapid-dpi-note">Sheets:</p>
+            <label><input type="radio" name="rapid-sheet-size" value="12x36" checked />
+              12 × 36</label>
+            <label><input type="radio" name="rapid-sheet-size" value="12x30" /> 12
+              × 30</label>
+            <label><input type="radio" name="rapid-sheet-size" value="16x24" /> 16
+              × 24</label>
+            <label><input type="radio" name="rapid-sheet-size" value="17x24" /> 17
+              × 24</label>
+            <label><input type="radio" name="rapid-sheet-size" value="18x24" /> 18
+              × 24</label>
+            <label><input type="radio" name="rapid-sheet-size" value="14x40" /> 14
+              × 40(PAD)</label>
+          </div>
+
+          <div>
+            <p class="rapid-dpi-note">Frames:</p>
+            <label><input type="radio" name="rapid-sheet-size" value="12x18" /> 12
+              × 18</label>
+            <label><input type="radio" name="rapid-sheet-size" value="18x12" /> 18
+              × 12</label>
+            <label><input type="radio" name="rapid-sheet-size" value="4x6" /> 4 ×
+              6</label>
+            <label><input type="radio" name="rapid-sheet-size" value="6x8" /> 6 ×
+              8</label>
+            <label><input type="radio" name="rapid-sheet-size" value="8x10" /> 8 ×
+              10</label>
+            <label><input type="radio" name="rapid-sheet-size" value="16x20" /> 16
+              × 20</label>
+            <label><input type="radio" name="rapid-sheet-size" value="16x24" /> 16
+              × 24</label>
+            <label><input type="radio" name="rapid-sheet-size" value="20x24" /> 20
+              × 24</label>
+            <label><input type="radio" name="rapid-sheet-size" value="20x30" /> 20
+              × 30</label>
+            <label><input type="radio" name="rapid-sheet-size" value="20x30" /> 24
+              × 36</label>
+          </div>
+        </div>
+        <div class="rapid-create-row">
+          <span class="rapid-dpi-note">250 DPI</span>
+          <button id="rapid-new-file" class="feature-btn gold">Create</button>
+        </div>
+        <br />
+        <div class="rapid-custom-create-row"></div>
+
+        <div class="rapid-size-title">Custom Sheet size</div>
+        <div class="rapid-custom-size">
+          <!-- <b>Custom:</b> -->
+          <input id="rapid-custom-height" type="number" min="1" step="0.1" placeholder="Height" />
+          <input id="rapid-custom-width" type="number" min="1" step="0.1" placeholder="Width" />
+          <button id="rapid-custom-create" class="feature-btn">
+            Create Custom
+          </button>
+        </div>
+      </div>
+
+      <div class="feature-card layout-card">
+        <div class="feature-title">
+          <span>▦</span>
+          <div>
+            <b>Layout Builder</b><small>Build Instant layout for Faster work.</small>
+          </div>
+        </div>
+        <div class="option-row">
+          <label class="check-chip"><input type="checkbox" id="rapid-rounded" />
+            <span>Rounded</span></label>
+          <label class="check-chip"><input type="checkbox" id="rapid-stroke" checked />
+            <span>Stroke</span></label>
+          <label class="check-chip"><input type="radio" name="rapid-side" value="left" checked />
+            <span>LEFT</span></label>
+          <label class="check-chip"><input type="radio" name="rapid-side" value="right" />
+            <span>RIGHT</span></label>
+        </div>
+        <div class="layout-number-grid" id="rapid-layout-buttons">
+          <button data-layout-count="1">1</button><button data-layout-count="2">2</button><button
+            data-layout-count="3">3</button>
+          <button data-layout-count="4">4</button><button data-layout-count="5">5</button><button
+            data-layout-count="6">6</button>
+          <button data-layout-count="7">7</button><button data-layout-count="8">8</button><button
+            data-layout-count="9">9</button>
+        </div>
+        <div class="layout-history-row">
+          <button id="rapid-layout-undo" class="history-btn" title="Photoshop Layout Undo">
+            ↶ Undo <kbd>Ctrl+Z</kbd>
+          </button>
+          <button id="rapid-layout-redo" class="history-btn" title="Photoshop Layout Redo">
+            ↷ Redo <kbd>Ctrl+Shift+Z</kbd>
+          </button>
+        </div>
+        <br />
+        <div class="convert-auto-sheet-actions">
+          <button id="rapid-convert-auto-sheet" class="feature-btn" type="button">
+            🔲 AUTO SHEET
+          </button>
+          <button id="rapid-convert-auto-sheet-v" class="feature-btn" type="button"
+            title="Convert selected Photoshop layers to Portrait (V) clipping boxes">
+            🔲 AUTO SHEET - V
+          </button>
+        </div>
+        <div id="rapid-selection-info" class="feature-status">
+          Images tab selection: 0
+        </div>
+      </div>
+
+      <div class="feature-card guide-card">
+        <div class="feature-title">
+          <span>📐</span>
+          <div>
+            <b>Guide Presets</b><small>Rapid Album margin + center guide preset.</small>
+          </div>
+        </div>
+        <div class="guide-row">
+          <label>Margin (in)<input id="rapid-margin" type="number" min="0.1" step="0.1" value="1.0" /></label>
+          <button id="rapid-new-guide" class="feature-btn">
+            📐 New Guideline
+          </button>
+          <button id="rapid-clear-guide" class="feature-btn danger-soft">
+            🧹 Clear
+          </button>
+        </div>
+        <div class="guide-row" style="margin-top: 6px">
+          <span class="section-title" style="font-size: 11px">Sheet DPI</span>
+          <button class="feature-btn" data-sheet-dpi="200">200</button>
+          <button class="feature-btn" data-sheet-dpi="250">250</button>
+          <button class="feature-btn" data-sheet-dpi="300">300</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="autowork-panel" class="tab-panel">
+    <div class="feature-scroll auto-work-scroll">
+      <div class="feature-card">
+        <div class="aw-top-controls">
+          <!-- <div class="auto-work-stats"><span>Selected Photos</span><strong id="aw-selected-count">0</strong></div> -->
+          <label class="aw-field">Selected Photos<strong id="aw-selected-count"
+              style="font-size: 25px; color: var(--warn)">0</strong></label>
+          <label class="aw-field">No. of Sheets<input id="aw-sheet-count" type="number" min="1" max="100"
+              value="2" /></label>
+          <div class="aw-output-row">
+            <label class="aw-field">Save folder<input id="aw-output-path" type="text" readonly
+                placeholder="Choose destination folder" /></label><button id="aw-browse-output" class="feature-btn">
+              📁 Browse
+            </button>
+          </div>
+        </div>
+        <div class="aw-config-heading">
+          <b>Sheet configurations</b><small>Choose LEFT and RIGHT Layout Builder buttons (1–9) and a filename
+            for each sheet.</small>
+        </div>
+        <div id="aw-sheet-rows" class="aw-sheet-rows"></div>
+        <button id="aw-start" class="feature-btn aw-start">
+          ▶ START AUTO WORK
+        </button>
+        <div id="aw-remaining-unmapped" class="aw-remaining-unmapped no-unmapped" aria-live="polite">
+          Images without layouts: 0
+        </div>
+        <div id="aw-progress" class="aw-progress">Ready</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-panel" class="tab-panel">
+    <div class="about-container">
+
+      <div class="about-logo">⚡</div>
+
+      <h1>Flash Clipper</h1>
+      <p class="about-subtitle">
+        Professional Photoshop Automation Software
+      </p>
+
+      <div class="about-divider"></div>
+
+      <div class="about-info">
+        <div class="about-info-row">
+          <span>Developed by</span>
+          <strong>Rapid Albums [Faizal Shaik]</strong>
+        </div>
+
+        <div class="about-info-row">
+          <span>Created Year</span>
+          <strong>2027</strong>
+        </div>
+
+        <div class="about-info-row">
+          <span>Contact Us</span>
+          <strong>
+            <a href="mailto:rapidalbums.online@gmail.com">
+              rapidalbums.online@gmail.com
+            </a>
+          </strong>
+        </div>
+      </div>
+
+      <div class="about-footer">
+        ⚡ Flash Clipper by Rapid Albums
+        <small>© 2027 All Rights Reserved.</small>
+      </div>
+
+    </div>
+  </section>
+
+
+  <div id="context-menu" class="context-menu hidden">
+    <button data-context="used">✓ Mark as Used</button><button data-context="unused">↶ Mark as Unused</button><button
+      data-context="move-unused">↩ Move to NOT USED</button>
+  </div>
+  <div id="toast-stack"></div>
+  <script src="renderer.js"></script>
+</body>
+
+</html>

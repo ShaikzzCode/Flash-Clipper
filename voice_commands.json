@@ -1,0 +1,549 @@
+
+{
+  "wakeWords": [
+    "flash",
+    "hey flash",
+    "hey dude",
+    "activate flash",
+    "Hey, Clipper",
+    "Hey there",
+    "clipper",
+    "Bro","Hey bro"
+  ],
+  "acknowledgements": [
+    "Hello boss! What can I help you with today?",
+    "Yes boss, am here",
+    "Haan boss, say it.",
+    "Ji boss, am Listening",
+    "Haan boss, waiting for your command",
+    "Hi boss, I am ready."
+  ],
+  "completionTemplates": [
+    "{flash}, {task} Done Boss.",
+    "{flash}, {task} It's done.",
+    "{flash}, {task} completed.",
+    "{flash}, {task} completed boss.",
+    "{flash}, {task} finished.",
+    "{flash}, {task} finished it boss."
+  ],
+  "language": "en-IN",
+  "commands": [
+    {
+      "option": "refresh_images",
+      "commands": [
+        "refresh images",
+        "images ko refresh karo",
+        "refresh"
+      ],
+      "taskName": "Images refresh"
+    },
+    {
+      "option": "fill_photos",
+      "commands": [
+        "fill photos",
+        "photos fill karo",
+        "fill",
+        "fill karo",
+        "fill selected",
+        "selected fill",
+        "fill images",
+        "images fill karo",
+        "photos ko fill karo",
+        "fill these photos"
+      ],
+      "taskName": "Fill photos"
+    },
+    {
+      "option": "clip_photos",
+      "commands": [
+        "clip photos",
+        "photos clip karo",
+        "clip",
+        "clip karo",
+        "clip selected",
+        "selected clip",
+        "selected photos clip",
+        "clip images",
+        "photos ko clip karo",
+        "images clip karo",
+        "clip these photos",
+        "clip this"
+      ],
+      "taskName": "Clip photos"
+    },
+    {
+      "option": "start_selection",
+      "commands": [
+        "start selection",
+        "start selection mode",
+        "selection start",
+        "selection mode start",
+        "start selecting",
+        "selection shuru karo",
+        "selection start karo",
+        "start image selection",
+        "selection mode on",
+        "selection on",
+        "select mode start",
+        "image selection start",
+        "selection chalu karo",
+        "start selection serially",
+        "serially select",
+        "serial select",
+        "select serially",
+        "serially"
+      ],
+      "taskName": "Start selection"
+    },
+    {
+      "option": "stop_selection",
+      "commands": [
+        "stop selection",
+        "stop selection mode",
+        "selection stop",
+        "selection stop karo",
+        "cancel selection",
+        "cancel selection mode",
+        "exit selection",
+        "stop selecting",
+        "stop image selection",
+        "selection mode off",
+        "selection off",
+        "select mode stop",
+        "image selection stop",
+        "selection band karo",
+        "selection close karo",
+        "stop selection mode now",
+        "selection stop now",
+        "stop selecting images"
+      ],
+      "taskName": "Stop selection"
+    },
+    {
+      "option": "move_to_used",
+      "commands": [
+        "move to used",
+        "used me move kardo",
+        "move in used",
+        "move",
+        "flash move",
+        "move photos",
+        "move used photos",
+        "used photos move"
+      ],
+      "taskName": "Move to Used"
+    },
+    {
+      "option": "move_to_not_used",
+      "commands": [
+        "move to not used",
+        "not used me move kardo",
+        "move in not used",
+        "not move",
+        "not move karo",
+        "flash not move",
+        "not move",
+        "move not used photos",
+        "not used photos move"
+      ],
+      "taskName": "Move to Not Used"
+    },
+    {
+      "option": "mark_used",
+      "commands": [
+        "mark used",
+        "mark as used",
+        "used mark karo"
+      ],
+      "taskName": "Mark Used"
+    },
+    {
+      "option": "mark_unused",
+      "commands": [
+        "mark unused",
+        "mark as unused",
+        "unused mark karo"
+      ],
+      "taskName": "Mark Unused"
+    },
+    {
+      "option": "swap_photos",
+      "commands": [
+        "swap photos",
+        "badlo",
+        "swap karo",
+        "swap kardo",
+        "swap"
+      ],
+      "taskName": "Swap photos"
+    },
+    {
+      "option": "new_premium",
+      "commands": [
+        "new premium file",
+        "create premium file",
+        "create premium sheet",
+        "premium file banao",
+        "premium new file"
+      ],
+      "taskName": "Premium new file"
+    },
+    {
+      "option": "new_half",
+      "commands": [
+        "new half file",
+        "create half file",
+        "create half sheet",
+        "half file banao",
+        "half new file"
+      ],
+      "taskName": "Half new file"
+    },
+    {
+      "option": "new_rapid",
+      "commands": [
+        "new rapid file",
+        "rapid file banao",
+        "create rapid file",
+        "create rapid sheet",
+        "rapid new file",
+        "ek new rapid file banao",
+        "rapid wala file banao",
+        "rapid file",
+        "new file rapid",
+        "rapid sheet banao",
+        "rapid sheet",
+        "new sheet"
+      ],
+      "taskName": "Rapid new file"
+    },
+    {
+      "option": "layout_1",
+      "commands": [
+        "create layout 1",
+        "layout 1 banao",
+        "layout one",
+        "left me one layout banao",
+        "right me one layout banao",
+        "left me one boxes banao",
+        "right me one boxes banao",
+        "left 1 box",
+        "left 1 boxes",
+        "right 1 box",
+        "right 1 boxes",
+        "left one box",
+        "left one boxes",
+        "right one box",
+        "right one boxes"
+      ],
+      "taskName": "Layout 1"
+    },
+    {
+      "option": "layout_2",
+      "commands": [
+        "create layout 2",
+        "layout 2 banao",
+        "layout two",
+        "left 2 box",
+        "left 2 boxes",
+        "right 2 box",
+        "right 2 boxes",
+        "left two box",
+        "left two boxes",
+        "right two box",
+        "right two boxes"
+      ],
+      "taskName": "Layout 2"
+    },
+    {
+      "option": "layout_3",
+      "commands": [
+        "create layout 3",
+        "layout 3 banao",
+        "layout three",
+        "left 3 box",
+        "left 3 boxes",
+        "right 3 box",
+        "right 3 boxes",
+        "left three box",
+        "left three boxes",
+        "right three box",
+        "right three boxes"
+      ],
+      "taskName": "Layout 3"
+    },
+    {
+      "option": "layout_4",
+      "commands": [
+        "create layout 4",
+        "layout 4 banao",
+        "layout four",
+        "left 4 box",
+        "left 4 boxes",
+        "right 4 box",
+        "right 4 boxes",
+        "left four box",
+        "left four boxes",
+        "right four box",
+        "right four boxes"
+      ],
+      "taskName": "Layout 4"
+    },
+    {
+      "option": "layout_5",
+      "commands": [
+        "create layout 5",
+        "layout 5 banao",
+        "layout five",
+        "left 5 box",
+        "left 5 boxes",
+        "right 5 box",
+        "right 5 boxes",
+        "left five box",
+        "left five boxes",
+        "right five box",
+        "right five boxes"
+      ],
+      "taskName": "Layout 5"
+    },
+    {
+      "option": "layout_6",
+      "commands": [
+        "create layout 6",
+        "layout 6 banao",
+        "layout six",
+        "left 6 box",
+        "left 6 boxes",
+        "right 6 box",
+        "right 6 boxes",
+        "left six box",
+        "left six boxes",
+        "right six box",
+        "right six boxes"
+      ],
+      "taskName": "Layout 6"
+    },
+    {
+      "option": "layout_7",
+      "commands": [
+        "create layout 7",
+        "layout 7 banao",
+        "layout seven",
+        "left 7 box",
+        "left 7 boxes",
+        "right 7 box",
+        "right 7 boxes",
+        "left seven box",
+        "left seven boxes",
+        "right seven box",
+        "right seven boxes"
+      ],
+      "taskName": "Layout 7"
+    },
+    {
+      "option": "layout_8",
+      "commands": [
+        "create layout 8",
+        "layout 8 banao",
+        "layout eight",
+        "left 8 box",
+        "left 8 boxes",
+        "right 8 box",
+        "right 8 boxes",
+        "left eight box",
+        "left eight boxes",
+        "right eight box",
+        "right eight boxes"
+      ],
+      "taskName": "Layout 8"
+    },
+    {
+      "option": "layout_9",
+      "commands": [
+        "create layout 9",
+        "layout 9 banao",
+        "layout nine",
+        "left 9 box",
+        "left 9 boxes",
+        "right 9 box",
+        "right 9 boxes",
+        "left nine box",
+        "left nine boxes",
+        "right nine box",
+        "right nine boxes"
+      ],
+      "taskName": "Layout 9"
+    },
+    {
+      "option": "convert_auto_sheet",
+      "commands": [
+        "convert to auto sheet",
+        "auto sheet banao",
+        "convert auto sheet",
+        "auto sheet"
+      ],
+      "taskName": "Convert to AUTO SHEET"
+    },
+    {
+      "option": "undo",
+      "commands": [
+        "undo",
+        "rapid undo",
+        "layout undo",
+        "undo karo",
+        "go back",
+        "layout undo karo"
+      ],
+      "taskName": "Undo"
+    },
+    {
+      "option": "redo",
+      "commands": [
+        "redo",
+        "rapid redo",
+        "layout redo",
+        "redo karo",
+        "layout redo karo"
+      ],
+      "taskName": "Redo"
+    },
+    {
+      "option": "dpi_200",
+      "commands": [
+        "set dpi 200",
+        "200 dpi",
+        "sheet 200 dpi"
+      ],
+      "taskName": "200 DPI"
+    },
+    {
+      "option": "dpi_250",
+      "commands": [
+        "set dpi 250",
+        "250 dpi",
+        "sheet 250 dpi"
+      ],
+      "taskName": "250 DPI"
+    },
+    {
+      "option": "dpi_300",
+      "commands": [
+        "set dpi 300",
+        "300 dpi",
+        "sheet 300 dpi"
+      ],
+      "taskName": "300 DPI"
+    },
+    {
+      "option": "center_guides",
+      "commands": [
+        "add center guides",
+        "center guides",
+        "center guide"
+      ],
+      "taskName": "Center guides"
+    },
+    {
+      "option": "clear_guides",
+      "commands": [
+        "clear guides",
+        "remove guides",
+        "guides clear karo"
+      ],
+      "taskName": "Clear guides"
+    },
+    {
+      "option": "smart_clip",
+      "commands": [
+        "smart clip",
+        "smart clip karo",
+        "smart object clip",
+        "smart object se clip",
+        "s object clip"
+      ],
+      "taskName": "Smart Clip"
+    },
+    {
+      "option": "smart_fill",
+      "commands": [
+        "smart fill",
+        "smart fill karo",
+        "smart object fill",
+        "smart object se fill",
+        "s object fill"
+      ],
+      "taskName": "Smart Fill"
+    },
+    {
+      "option": "scale_1",
+      "commands": [
+        "1x",
+        "scale 1x",
+        "scale one x",
+        "one x",
+        "normal scale"
+      ],
+      "taskName": "Scale 1x"
+    },
+    {
+      "option": "scale_1_2",
+      "commands": [
+        "1.2x",
+        "1.2 x",
+        "scale 1.2x",
+        "one point two x"
+      ],
+      "taskName": "Scale 1.2x"
+    },
+    {
+      "option": "scale_1_5",
+      "commands": [
+        "1.5x",
+        "1.5 x",
+        "scale 1.5x",
+        "one point five x"
+      ],
+      "taskName": "Scale 1.5x"
+    },
+    {
+      "option": "scale_2",
+      "commands": [
+        "2x",
+        "2 x",
+        "scale 2x",
+        "two x"
+      ],
+      "taskName": "Scale 2x"
+    },
+    {
+      "option": "select_all",
+      "commands": [
+        "select all",
+        "select all images",
+        "all images select",
+        "select all photos",
+        "all select",
+        "sab select karo",
+        "saare select karo",
+        "sari images select karo"
+      ],
+      "taskName": "Select all images"
+    },
+    {
+      "option": "unselect_focused",
+      "commands": [
+        "unselect",
+        "un select",
+        "unselect this",
+        "un select this",
+        "deselect",
+        "de select",
+        "deselect this",
+        "remove selection",
+        "isko unselect karo",
+        "isko deselect karo"
+      ],
+      "taskName": "Unselect focused image"
+    }
+  ]
+}
