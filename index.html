@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self' fc-thumb: data:; img-src 'self' fc-thumb: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+    content="default-src 'self' blob: data:; img-src 'self' blob: data:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
   <title>Flash Clipper</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -383,6 +383,7 @@
       data-context="move-unused">↩ Move to NOT USED</button>
   </div>
   <div id="toast-stack"></div>
+  <script src="web-bridge.js"></script>
   <script src="renderer.js"></script>
 </body>
 

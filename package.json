@@ -2,21 +2,19 @@
   "name": "flash-clipper",
   "productName": "Flash Clipper",
   "version": "1.0.0",
-  "description": "Flash Clipper \u2014 Photoshop clipping, Rapid Album tools and real-time layer movement for wedding album designers",
+  "description": "Flash Clipper — Photoshop clipping, Rapid Album tools and real-time layer movement for wedding album designers",
   "author": "Faizal Shaik",
-  "main": "main.js",
+  "main": "server.js",
   "private": true,
   "scripts": {
-    "start": "electron .",
-    "build": "electron-builder --win",
-    "voice:setup": "setup_voice.bat"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check web-bridge.js && node --check renderer.js",
+    "lint": "node --check server.js && node --check web-bridge.js && node --check renderer.js"
   },
   "dependencies": {
+    "express": "^5.3.0",
     "sharp": "^0.35.4"
-  },
-  "devDependencies": {
-    "electron": "^44.4.3",
-    "electron-builder": "^26.15.3"
   },
   "build": {
     "appId": "com.faizalshaik.flashclipper",
